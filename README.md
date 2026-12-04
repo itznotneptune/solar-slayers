@@ -66,3 +66,5 @@ Gradle must run on **Java 25** (Loom needs it); the 1.21.x branches target Java 
 ## Development notes
 - `docs/wolf-slayer-signals.md`: the exact chat, sidebar and entity formats the mod matches, from a recorded fight.
 - `tools/record_boss.py`, `tools/dump_screen.py`: read-only recorders that use a local HTTP bridge mod.
+- Other mods can add their own tab to the settings screen with `ConfigScreen.addCategory(name, () -> options)`, using
+  the `Option` kinds in `dev.solarslayers.gui` (or their own `Option` subclass). They save their own settings.

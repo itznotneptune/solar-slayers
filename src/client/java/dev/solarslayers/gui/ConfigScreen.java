@@ -17,6 +17,7 @@ import org.lwjgl.glfw.GLFW;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.function.Supplier;
 
 /** The mod's settings: categories on the left, option cards on the right, search on top. */
 public final class ConfigScreen extends Screen {
@@ -24,6 +25,19 @@ public final class ConfigScreen extends Screen {
 
     /** A laid-out row: either a section heading (option == null) or an option card. */
     private record Row(String heading, Option option, int y, int h) {}
+
+    /** Tabs added by other mods with {@link #addCategory}, shown before "Coming Soon". */
+    private static final List<ExtraCategory> EXTRA = new ArrayList<>();
+
+    private record ExtraCategory(String name, Supplier<List<Option>> options) {}
+
+    /**
+     * Adds a settings tab for another mod. {@code options} is called each time the screen opens, so it can build fresh
+     * options. The other mod saves its own settings.
+     */
+    public static void addCategory(String name, Supplier<List<Option>> options) {
+        EXTRA.add(new ExtraCategory(name, options));
+    }
 
     private static int lastCategory = 0;
 
@@ -149,6 +163,14 @@ public final class ConfigScreen extends Screen {
                         () -> c.prismLaserRainbow, v -> c.prismLaserRainbow = v),
                 new Option.Color("Outline Colour", "Colour of the Prism Laser outline when Rainbow Outline is off.",
                         () -> c.prismLaserColor, v -> c.prismLaserColor = v))));
+        for (ExtraCategory e : EXTRA) {
+            try {
+                List<Option> opts = e.options().get();
+                if (opts != null && !opts.isEmpty()) categories.add(new Category(e.name(), List.copyOf(opts)));
+            } catch (RuntimeException ex) {
+                SlayersClient.LOG.warn("Settings tab {} failed to build", e.name(), ex);
+            }
+        }
         categories.add(new Category("Coming Soon", List.of(
                 new Option.Info("Auto Restart Quest", "Starts the same tier again after a boss dies. "
                         + "Waits on the server adding /slayer start."))));
