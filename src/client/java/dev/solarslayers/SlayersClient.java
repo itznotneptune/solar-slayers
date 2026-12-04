@@ -7,6 +7,7 @@ import dev.solarslayers.gui.ConfigScreen;
 import dev.solarslayers.hud.SlayerHud;
 import dev.solarslayers.slayer.ChatListener;
 import dev.solarslayers.slayer.EntityScanner;
+import dev.solarslayers.slayer.EventBossRelay;
 import dev.solarslayers.slayer.QuestWarning;
 import dev.solarslayers.slayer.SessionStats;
 import dev.solarslayers.slayer.ShopTracker;
@@ -84,6 +85,8 @@ public final class SlayersClient implements ClientModInitializer {
             SessionStats.INSTANCE.onSidebar(SidebarState.INSTANCE.quest, SidebarState.INSTANCE.xpHave, System.currentTimeMillis());
             EntityScanner.INSTANCE.update(mc);
             ShopTracker.tick(mc);
+            EventBossRelay.tick(mc);
+            UpdateCheck.tick(mc);
             PrismarineShade.tick(mc);
             PrismLaser.tick(mc);
             GraveShade.tick(mc);
