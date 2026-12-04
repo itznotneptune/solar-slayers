@@ -63,6 +63,15 @@ public final class SlayersConfig {
     // Chat
     public boolean slainChatLink = true;
 
+    // Event bosses
+    /** Show an alert when another player reports an event boss at 90% or 95%. */
+    public boolean eventAlerts = true;
+    public boolean eventAlertSound = true;
+    /** Report your own world's event boss bar at 90% and 95% to the relay. */
+    public boolean eventShare = true;
+    public String relayUrl = DEFAULT_RELAY;
+    public static final String DEFAULT_RELAY = "https://solar-slayers-relay.neptune-solarskies.workers.dev";
+
     // World
     /** How dark prismarine blocks are drawn, percent: 0 = unchanged, 100 = black. */
     public int prismarineShade = 0;
@@ -137,6 +146,7 @@ public final class SlayersConfig {
         if (slayerLevels == null) slayerLevels = new HashMap<>();
         if (pitySaved == null) pitySaved = new HashMap<>();
         if (bossXp == null) bossXp = new HashMap<>();
+        if (relayUrl == null || relayUrl.isBlank()) relayUrl = DEFAULT_RELAY;
         questWarningCooldown = Math.max(1, Math.min(60, questWarningCooldown));
         xpPerKill = Math.max(1, Math.min(100, xpPerKill));
         highlightOpacity = Math.max(20, Math.min(100, highlightOpacity));

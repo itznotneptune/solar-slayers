@@ -1,7 +1,8 @@
 # Solar Slayers
 
 Client-side Fabric mod with quality-of-life features for slayers on SolarSkies. Unofficial. By ItzNotNeptune.
-It only reads what the server already shows; it sends nothing on its own.
+It only reads what the server already shows and never sends anything to the server for you. The one thing
+it sends anywhere is event boss progress to the Solar Slayers relay (see **Event boss alerts**), which you can turn off.
 
 ## Minecraft versions
 Each supported Minecraft version has its own branch:
@@ -51,6 +52,13 @@ many renamed Minecraft APIs, so its branch carries its own port of the code and 
   (from `DROP! (10 Gen Slots)` lines). The clock stops 3 minutes after the last kill and carries on with the next one.
 - **Upgrade tracker**: right-click an item in the Upgrade Shop to track it (the click is not sent to the server, so it
   never crafts). Shows level, Essence and materials against what the item needs.
+- **Event boss alerts**: when a slayer world's event boss is waking (its boss bar, e.g. `Ember Colossus is waking: 17%`,
+  only shows inside that world), mod users there report it at 90% and again at 95% to a small relay, and every mod user
+  gets a title, chat line and bell wherever they are on the server, once per boss and percent. Under Event Bosses:
+  **Event Boss Alerts** and **Share Event Progress** are both on by default and can be turned off. A report contains
+  the boss name, your slayer area and the percent, no player name; the relay (a Cloudflare Worker) sees your IP address
+  like any website does. The mod only talks to the relay while connected to SolarSkies, checks it every 20 seconds,
+  and never on the game thread. The relay address is `relayUrl` in `config/solarslayers.json`.
 - **Slayer menu link**: a clickable chat line after each boss kill that runs `/slayer`.
 
 Open the settings with `/slayer+`, `/slayerplus`, or a key set in Options → Controls → Key Binds → Solar Slayers →

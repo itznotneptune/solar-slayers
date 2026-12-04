@@ -131,6 +131,18 @@ public final class ConfigScreen extends Screen {
                         1, 30, "s", () -> c.questWarningCooldown, v -> c.questWarningCooldown = v),
                 new Option.Button("Preview", "See what the warning looks like.", "Test",
                         s -> dev.solarslayers.slayer.QuestWarning.show()))));
+        categories.add(new Category("Event Bosses", List.of(
+                new Option.Toggle("Event Boss Alerts", "Alert you when a slayer world's event boss (like the Ember Colossus) "
+                        + "is waking at 90% and 95%, wherever you are on the server. Other mod users in that world report it.",
+                        () -> c.eventAlerts, v -> c.eventAlerts = v),
+                new Option.Toggle("Alert Sound", "Play a bell with the event boss alert.",
+                        () -> c.eventAlertSound, v -> c.eventAlertSound = v),
+                new Option.Toggle("Share Event Progress", "When your world's event boss bar passes 90% and 95%, send the boss "
+                        + "name, slayer area and percent to the Solar Slayers relay so other players get the alert. "
+                        + "No player name is sent.",
+                        () -> c.eventShare, v -> c.eventShare = v),
+                new Option.Button("Preview", "See what the alert looks like.", "Test",
+                        s -> dev.solarslayers.slayer.EventBossRelay.show("Ember Colossus", "Solar Flare", 90)))));
         categories.add(new Category("Chat", List.of(
                 new Option.Toggle("Slayer Menu Link", "After a boss dies, add a clickable chat line that opens /slayer.",
                         () -> c.slainChatLink, v -> c.slainChatLink = v))));
