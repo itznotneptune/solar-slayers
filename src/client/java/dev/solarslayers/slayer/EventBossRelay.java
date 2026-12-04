@@ -6,12 +6,12 @@ import com.google.gson.JsonParser;
 import dev.solarslayers.SlayersClient;
 import dev.solarslayers.config.SlayersConfig;
 import dev.solarslayers.mixin.BossHealthOverlayAccessor;
+import dev.solarslayers.util.Sounds;
 import dev.solarslayers.util.Txt;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.LerpingBossEvent;
 import net.minecraft.client.multiplayer.ServerData;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.sounds.SoundEvents;
@@ -172,7 +172,7 @@ public final class EventBossRelay {
                 .append(Component.literal(where).withStyle(ChatFormatting.GRAY));
         mc.gui.getChat().addMessage(SlayersClient.prefix().append(line));
         if (SlayersConfig.get().eventAlertSound) {
-            mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_BELL.value(), 1.0f, 1.0f));
+            Sounds.play(SoundEvents.NOTE_BLOCK_BELL.value(), 1.0f, SlayersConfig.get().eventAlertVolume);
         }
     }
 

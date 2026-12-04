@@ -86,6 +86,7 @@ public final class SlayersClient implements ClientModInitializer {
             EntityScanner.INSTANCE.update(mc);
             ShopTracker.tick(mc);
             EventBossRelay.tick(mc);
+            UpdateCheck.tick(mc);
             PrismarineShade.tick(mc);
             PrismLaser.tick(mc);
             GraveShade.tick(mc);

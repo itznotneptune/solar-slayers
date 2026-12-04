@@ -42,6 +42,9 @@ public final class SlayersConfig {
     public boolean solarMobHighlight = true;
     public int solarMobColor = 0xFF4FC3F7;
 
+    /** Tell me in chat when a newer version is on GitHub. */
+    public boolean updateCheck = true;
+
     // HUD
     public boolean hudOnlyInSlayer = true;
     public boolean progressHud = true;
@@ -67,6 +70,8 @@ public final class SlayersConfig {
     /** Show an alert when another player reports an event boss at 90% or 95%. */
     public boolean eventAlerts = true;
     public boolean eventAlertSound = true;
+    /** Bell volume, percent; above 100 plays it several times at once to get louder than one sound can. */
+    public int eventAlertVolume = 100;
     /** Report your own world's event boss bar at 90% and 95% to the relay. */
     public boolean eventShare = true;
     public String relayUrl = DEFAULT_RELAY;
@@ -153,6 +158,7 @@ public final class SlayersConfig {
         prismarineShade = Math.max(0, Math.min(100, prismarineShade));
         graveShade = Math.max(0, Math.min(100, graveShade));
         fireOverlay = Math.max(0, Math.min(100, fireOverlay));
+        eventAlertVolume = Math.max(0, Math.min(300, eventAlertVolume));
     }
 
     public static final class HudPos {

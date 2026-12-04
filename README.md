@@ -1,8 +1,9 @@
 # Solar Slayers
 
 Client-side Fabric mod with quality-of-life features for slayers on SolarSkies. Unofficial. By ItzNotNeptune.
-It only reads what the server already shows and never sends anything to the server for you. The one thing
-it sends anywhere is event boss progress to the Solar Slayers relay (see **Event boss alerts**), which you can turn off.
+It only reads what the server already shows and never sends anything to the server for you. Outside the game it
+only talks to the Solar Slayers relay (see **Event boss alerts**) and to GitHub, once per launch, to check for a new
+version. Both can be turned off.
 
 ## Minecraft versions
 Each supported Minecraft version has its own branch:
@@ -59,6 +60,10 @@ many renamed Minecraft APIs, so its branch carries its own port of the code and 
   the boss name, your slayer area and the percent, no player name; the relay (a Cloudflare Worker) sees your IP address
   like any website does. The mod only talks to the relay while connected to SolarSkies, checks it every 20 seconds,
   and never on the game thread. The relay address is `relayUrl` in `config/solarslayers.json`.
+  **Alert Volume** goes up to 300%: the bell plays in the Interface sound category, and above 100% it plays several
+  bells at once, since Minecraft caps one sound at your Master × Interface volume.
+- **Update notifications**: once per game launch, a chat line with a link when a newer version is on GitHub for your
+  Minecraft version (betas only if you are on a beta). Toggle under General.
 - **Slayer menu link**: a clickable chat line after each boss kill that runs `/slayer`.
 
 Open the settings with `/slayer+`, `/slayerplus`, or a key set in Options → Controls → Key Binds → Solar Slayers →

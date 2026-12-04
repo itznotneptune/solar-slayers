@@ -69,6 +69,9 @@ public final class ConfigScreen extends Screen {
                         "Edit HUD", s -> s.minecraft.setScreen(new HudEditorScreen(s))),
                 new Option.Toggle("Only Show HUD in Slayer Areas", "Hide the progress and pity panels outside the slayer world.",
                         () -> c.hudOnlyInSlayer, v -> c.hudOnlyInSlayer = v),
+                new Option.Toggle("Update Notifications", "Tell you in chat when a newer Solar Slayers version is out, with a "
+                        + "link to its download page. Checks GitHub once per game launch.",
+                        () -> c.updateCheck, v -> c.updateCheck = v),
                 new Option.Info("Keybind", "Set a key to open this menu in Options → Controls → Key Binds, under \"Solar Slayers\". "
                         + "You can also type /slayer+ or /slayerplus."))));
         categories.add(new Category("Highlights", List.of(
@@ -137,6 +140,9 @@ public final class ConfigScreen extends Screen {
                         () -> c.eventAlerts, v -> c.eventAlerts = v),
                 new Option.Toggle("Alert Sound", "Play a bell with the event boss alert.",
                         () -> c.eventAlertSound, v -> c.eventAlertSound = v),
+                new Option.Slider("Alert Volume", "How loud the bell is. It plays in Minecraft's Interface sound category, so it "
+                        + "follows your Master and Interface volume; above 100% it plays several bells at once to be louder.",
+                        0, 300, "%", () -> c.eventAlertVolume, v -> c.eventAlertVolume = v),
                 new Option.Toggle("Share Event Progress", "When your world's event boss bar passes 90% and 95%, send the boss "
                         + "name, slayer area and percent to the Solar Slayers relay so other players get the alert. "
                         + "No player name is sent.",
