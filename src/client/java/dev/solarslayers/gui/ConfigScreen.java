@@ -17,6 +17,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.function.Supplier;
 
 /** The mod's settings: categories on the left, option cards on the right, search on top. */
 public final class ConfigScreen extends Screen {
@@ -24,6 +25,19 @@ public final class ConfigScreen extends Screen {
 
     /** A laid-out row: either a section heading (option == null) or an option card. */
     private record Row(String heading, Option option, int y, int h) {}
+
+    /** Tabs added by other mods with {@link #addCategory}, shown before "Coming Soon". */
+    private static final List<ExtraCategory> EXTRA = new ArrayList<>();
+
+    private record ExtraCategory(String name, Supplier<List<Option>> options) {}
+
+    /**
+     * Adds a settings tab for another mod. {@code options} is called each time the screen opens, so it can build fresh
+     * options. The other mod saves its own settings.
+     */
+    public static void addCategory(String name, Supplier<List<Option>> options) {
+        EXTRA.add(new ExtraCategory(name, options));
+    }
 
     private static int lastCategory = 0;
 
@@ -55,6 +69,9 @@ public final class ConfigScreen extends Screen {
                         "Edit HUD", s -> s.minecraft.gui.setScreen(new HudEditorScreen(s))),
                 new Option.Toggle("Only Show HUD in Slayer Areas", "Hide the progress and pity panels outside the slayer world.",
                         () -> c.hudOnlyInSlayer, v -> c.hudOnlyInSlayer = v),
+                new Option.Toggle("Update Notifications", "Tell you in chat when a newer Solar Slayers version is out, with a "
+                        + "link to its download page. Checks GitHub once per game launch.",
+                        () -> c.updateCheck, v -> c.updateCheck = v),
                 new Option.Info("Keybind", "Set a key to open this menu in Options → Controls → Key Binds, under \"Solar Slayers\". "
                         + "You can also type /slayer+ or /slayerplus."))));
         categories.add(new Category("Highlights", List.of(
@@ -117,6 +134,21 @@ public final class ConfigScreen extends Screen {
                         1, 30, "s", () -> c.questWarningCooldown, v -> c.questWarningCooldown = v),
                 new Option.Button("Preview", "See what the warning looks like.", "Test",
                         s -> dev.solarslayers.slayer.QuestWarning.show()))));
+        categories.add(new Category("Event Bosses", List.of(
+                new Option.Toggle("Event Boss Alerts", "Alert you when a slayer world's event boss (like the Ember Colossus) "
+                        + "is waking at 90% and 95%, wherever you are on the server. Other mod users in that world report it.",
+                        () -> c.eventAlerts, v -> c.eventAlerts = v),
+                new Option.Toggle("Alert Sound", "Play a bell with the event boss alert.",
+                        () -> c.eventAlertSound, v -> c.eventAlertSound = v),
+                new Option.Slider("Alert Volume", "How loud the bell is. It plays in Minecraft's Interface sound category, so it "
+                        + "follows your Master and Interface volume; above 100% it plays several bells at once to be louder.",
+                        0, 300, "%", () -> c.eventAlertVolume, v -> c.eventAlertVolume = v),
+                new Option.Toggle("Share Event Progress", "When your world's event boss bar passes 90% and 95%, send the boss "
+                        + "name, slayer area and percent to the Solar Slayers relay so other players get the alert. "
+                        + "No player name is sent.",
+                        () -> c.eventShare, v -> c.eventShare = v),
+                new Option.Button("Preview", "See what the alert looks like.", "Test",
+                        s -> dev.solarslayers.slayer.EventBossRelay.show("Ember Colossus", "Solar Flare", 90)))));
         categories.add(new Category("Chat", List.of(
                 new Option.Toggle("Slayer Menu Link", "After a boss dies, add a clickable chat line that opens /slayer.",
                         () -> c.slainChatLink, v -> c.slainChatLink = v))));
@@ -149,6 +181,14 @@ public final class ConfigScreen extends Screen {
                         () -> c.prismLaserRainbow, v -> c.prismLaserRainbow = v),
                 new Option.Color("Outline Colour", "Colour of the Prism Laser outline when Rainbow Outline is off.",
                         () -> c.prismLaserColor, v -> c.prismLaserColor = v))));
+        for (ExtraCategory e : EXTRA) {
+            try {
+                List<Option> opts = e.options().get();
+                if (opts != null && !opts.isEmpty()) categories.add(new Category(e.name(), List.copyOf(opts)));
+            } catch (RuntimeException ex) {
+                SlayersClient.LOG.warn("Settings tab {} failed to build", e.name(), ex);
+            }
+        }
         categories.add(new Category("Coming Soon", List.of(
                 new Option.Info("Auto Restart Quest", "Starts the same tier again after a boss dies. "
                         + "Waits on the server adding /slayer start."))));
